@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack – Sign In</title>
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== THEME TOGGLE ===== -->
+  <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+    <i class="fas fa-moon" id="themeIcon"></i>
+  </button>
+
+  <!-- ===== SPLIT LAYOUT ===== -->
+  <div class="split-layout">
+
+    <!-- LEFT PANEL – Branding -->
+    <div class="left-panel">
+      <div class="left-content">
+
+        <!-- Floating orbs -->
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+
+        <!-- Grid overlay -->
+        <div class="grid-overlay"></div>
+
+        <!-- Brand -->
+        <div class="brand">
+          <div class="brand-logo">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <span class="brand-name">FinTrack</span>
+        </div>
+
+        <!-- Hero text -->
+        <div class="hero-text">
+          <h1>Take control of<br /><span class="gradient-text">your finances</span></h1>
+          <p>Smart expense tracking, beautiful analytics, and intelligent budget management — all in one place.</p>
+        </div>
+
+        <!-- Feature pills -->
+        <div class="feature-pills">
+          <div class="pill"><i class="fas fa-shield-alt"></i> Bank-level security</div>
+          <div class="pill"><i class="fas fa-chart-pie"></i> Real-time analytics</div>
+          <div class="pill"><i class="fas fa-bell"></i> Smart alerts</div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-num">50K+</span>
+            <span class="stat-lbl">Active users</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">$2M+</span>
+            <span class="stat-lbl">Tracked monthly</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">4.9★</span>
+            <span class="stat-lbl">User rating</span>
+          </div>
+        </div>
+
+        <!-- Floating card preview -->
+        <div class="preview-card">
+          <div class="preview-card-header">
+            <span class="preview-dot green"></span>
+            <span class="preview-label">Monthly Overview</span>
+          </div>
+          <div class="preview-bars">
+            <div class="bar-group">
+              <div class="bar-wrap"><div class="bar-fill income" style="height:70%"></div></div>
+              <span>Jan</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar-wrap"><div class="bar-fill expense" style="height:45%"></div></div>
+              <span>Feb</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar-wrap"><div class="bar-fill income" style="height:85%"></div></div>
+              <span>Mar</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar-wrap"><div class="bar-fill expense" style="height:55%"></div></div>
+              <span>Apr</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar-wrap"><div class="bar-fill income" style="height:90%"></div></div>
+              <span>May</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar-wrap"><div class="bar-fill expense" style="height:40%"></div></div>
+              <span>Jun</span>
+            </div>
+          </div>
+          <div class="preview-legend">
+            <span><i class="fas fa-circle" style="color:#34d399"></i> Income</span>
+            <span><i class="fas fa-circle" style="color:#f87171"></i> Expenses</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL – Login Form -->
+    <div class="right-panel">
+      <div class="right-content">
+
+        <!-- Particles -->
+        <div class="particles">
+          <div class="p"></div><div class="p"></div><div class="p"></div>
+          <div class="p"></div><div class="p"></div>
+        </div>
+
+        <!-- Tab switcher -->
+        <div class="tab-switcher">
+          <button class="tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+          <button class="tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+          <div class="tab-indicator" id="tabIndicator"></div>
+        </div>
+
+        <!-- ===== LOGIN FORM ===== -->
+        <div class="form-panel active" id="panelLogin">
+          <div class="form-header">
+            <h2>Welcome back</h2>
+            <p>Sign in to your FinTrack account</p>
+          </div>
+
+          <form id="loginForm" novalidate>
+
+            <div class="field-group">
+              <label for="loginEmail">Email Address</label>
+              <div class="field-wrap">
+                <i class="fas fa-envelope field-icon"></i>
+                <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" />
+              </div>
+              <span class="field-error" id="loginEmailErr"></span>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="loginPassword">Password</label>
+                <a href="#" class="forgot-link">Forgot password?</a>
+              </div>
+              <div class="field-wrap">
+                <i class="fas fa-lock field-icon"></i>
+                <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" />
+                <button type="button" class="eye-btn" onclick="togglePw('loginPassword',this)">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <span class="field-error" id="loginPassErr"></span>
+            </div>
+
+            <div class="remember-row">
+              <label class="check-label">
+                <input type="checkbox" id="rememberMe" />
+                <span class="check-box"></span>
+                Keep me signed in
+              </label>
+            </div>
+
+            <button type="submit" class="btn-submit" id="loginBtn">
+              <span>Sign In</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <div class="or-divider"><span>or continue with</span></div>
+
+            <div class="social-row">
+              <button type="button" class="social-btn" onclick="socialLogin('Google')">
+                <i class="fab fa-google"></i>
+                <span>Google</span>
+              </button>
+              <button type="button" class="social-btn" onclick="socialLogin('GitHub')">
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+              </button>
+              <button type="button" class="social-btn" onclick="socialLogin('Apple')">
+                <i class="fab fa-apple"></i>
+                <span>Apple</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- ===== SIGNUP FORM ===== -->
+        <div class="form-panel" id="panelSignup">
+          <div class="form-header">
+            <h2>Create account</h2>
+            <p>Start your financial journey today</p>
+          </div>
+
+          <form id="signupForm" novalidate>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="signupName">Full Name</label>
+                <div class="field-wrap">
+                  <i class="fas fa-user field-icon"></i>
+                  <input type="text" id="signupName" placeholder="John Doe" autocomplete="name" />
+                </div>
+                <span class="field-error" id="signupNameErr"></span>
+              </div>
+              <div class="field-group">
+                <label for="signupPhone">Phone (optional)</label>
+                <div class="field-wrap">
+                  <i class="fas fa-phone field-icon"></i>
+                  <input type="tel" id="signupPhone" placeholder="+1 234 567 890" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="signupEmail">Email Address</label>
+              <div class="field-wrap">
+                <i class="fas fa-envelope field-icon"></i>
+                <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" />
+              </div>
+              <span class="field-error" id="signupEmailErr"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="signupPassword">Password</label>
+              <div class="field-wrap">
+                <i class="fas fa-lock field-icon"></i>
+                <input type="password" id="signupPassword" placeholder="Min 8 characters" autocomplete="new-password" />
+                <button type="button" class="eye-btn" onclick="togglePw('signupPassword',this)">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <span class="field-error" id="signupPassErr"></span>
+              <div class="strength-wrap" id="strengthWrap">
+                <div class="strength-track">
+                  <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <span class="strength-label" id="strengthLabel"></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="signupConfirm">Confirm Password</label>
+              <div class="field-wrap">
+                <i class="fas fa-lock field-icon"></i>
+                <input type="password" id="signupConfirm" placeholder="Repeat password" autocomplete="new-password" />
+                <button type="button" class="eye-btn" onclick="togglePw('signupConfirm',this)">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <span class="field-error" id="signupConfirmErr"></span>
+            </div>
+
+            <label class="check-label terms-check">
+              <input type="checkbox" id="agreeTerms" />
+              <span class="check-box"></span>
+              I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            </label>
+
+            <button type="submit" class="btn-submit" id="signupBtn">
+              <span>Create Account</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <div class="or-divider"><span>or sign up with</span></div>
+
+            <div class="social-row">
+              <button type="button" class="social-btn" onclick="socialLogin('Google')">
+                <i class="fab fa-google"></i>
+                <span>Google</span>
+              </button>
+              <button type="button" class="social-btn" onclick="socialLogin('GitHub')">
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+              </button>
+              <button type="button" class="social-btn" onclick="socialLogin('Apple')">
+                <i class="fab fa-apple"></i>
+                <span>Apple</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Footer note -->
+        <p class="bottom-note">
+          Protected by 256-bit SSL encryption
+          <i class="fas fa-lock"></i>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast container -->
+  <div id="toastBox"></div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
