@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack – Smart Expense Tracker</title>
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="auth-body">
+
+  <!-- Animated background particles -->
+  <div class="bg-particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+  </div>
+
+  <!-- ===== LOGIN PAGE ===== -->
+  <div class="auth-container" id="loginPage">
+    <div class="auth-card glass-card">
+      <div class="auth-logo">
+        <div class="logo-icon"><i class="fas fa-chart-line"></i></div>
+        <h1>FinTrack</h1>
+        <p>Smart Expense Intelligence</p>
+      </div>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrapper">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <span class="error-msg" id="loginEmailErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" />
+            <button type="button" class="toggle-pw" onclick="togglePw('loginPassword', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <span class="error-msg" id="loginPassErr"></span>
+        </div>
+
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" /> Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">
+          <span>Sign In</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="divider"><span>or continue with</span></div>
+
+        <div class="social-btns">
+          <button type="button" class="btn-social" onclick="socialLogin('Google')">
+            <i class="fab fa-google"></i> Google
+          </button>
+          <button type="button" class="btn-social" onclick="socialLogin('GitHub')">
+            <i class="fab fa-github"></i> GitHub
+          </button>
+        </div>
+
+        <p class="auth-switch">
+          Don't have an account?
+          <a href="#" onclick="showPage('signupPage')">Create one</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== SIGNUP PAGE ===== -->
+  <div class="auth-container hidden" id="signupPage">
+    <div class="auth-card glass-card">
+      <div class="auth-logo">
+        <div class="logo-icon"><i class="fas fa-chart-line"></i></div>
+        <h1>FinTrack</h1>
+        <p>Create your free account</p>
+      </div>
+
+      <form class="auth-form" id="signupForm" novalidate>
+        <div class="form-group">
+          <label>Full Name</label>
+          <div class="input-wrapper">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="signupName" placeholder="John Doe" autocomplete="name" />
+          </div>
+          <span class="error-msg" id="signupNameErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrapper">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <span class="error-msg" id="signupEmailErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="signupPassword" placeholder="Min 8 characters" autocomplete="new-password" />
+            <button type="button" class="toggle-pw" onclick="togglePw('signupPassword', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <span class="error-msg" id="signupPassErr"></span>
+          <div class="pw-strength" id="pwStrength">
+            <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+            <span id="strengthLabel"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="signupConfirm" placeholder="Repeat password" autocomplete="new-password" />
+            <button type="button" class="toggle-pw" onclick="togglePw('signupConfirm', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <span class="error-msg" id="signupConfirmErr"></span>
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">
+          <span>Create Account</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="divider"><span>or sign up with</span></div>
+
+        <div class="social-btns">
+          <button type="button" class="btn-social" onclick="socialLogin('Google')">
+            <i class="fab fa-google"></i> Google
+          </button>
+          <button type="button" class="btn-social" onclick="socialLogin('GitHub')">
+            <i class="fab fa-github"></i> GitHub
+          </button>
+        </div>
+
+        <p class="auth-switch">
+          Already have an account?
+          <a href="#" onclick="showPage('loginPage')">Sign in</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
